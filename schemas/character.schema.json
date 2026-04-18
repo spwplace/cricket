@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jumpcut.ai/cricket/character.schema.json",
+  "title": "Character",
+  "type": "object",
+  "required": ["id", "generation", "parents", "persona_manifold", "prompt_seed"],
+  "properties": {
+    "id":         { "type": "string", "format": "uuid" },
+    "name":       { "type": "string" },
+    "generation": { "type": "integer", "minimum": 0 },
+    "parents":    { "type": "array", "items": { "type": "string", "format": "uuid" } },
+    "persona_manifold": {
+      "type": "object",
+      "required": ["big5", "affect"],
+      "properties": {
+        "big5": {
+          "type": "object",
+          "required": ["o", "c", "e", "a", "n"],
+          "properties": {
+            "o": { "type": "number", "minimum": 0, "maximum": 1 },
+            "c": { "type": "number", "minimum": 0, "maximum": 1 },
+            "e": { "type": "number", "minimum": 0, "maximum": 1 },
+            "a": { "type": "number", "minimum": 0, "maximum": 1 },
+            "n": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "affect": {
+          "type": "object",
+          "required": ["valence", "arousal", "dominance"],
+          "properties": {
+            "valence":   { "type": "number", "minimum": -1, "maximum": 1 },
+            "arousal":   { "type": "number", "minimum": -1, "maximum": 1 },
+            "dominance": { "type": "number", "minimum": -1, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "steering_refs": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "sae_anchor_set": { "type": ["string", "null"] },
+    "prompt_seed":    { "type": "string" },
+    "beliefs_ref":    { "type": ["string", "null"], "format": "uuid" },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

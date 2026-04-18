@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jumpcut.ai/cricket/scene.schema.json",
+  "title": "Scene",
+  "type": "object",
+  "required": ["id", "cast", "beats"],
+  "properties": {
+    "id":      { "type": "string", "format": "uuid" },
+    "cast":    { "type": "array", "items": { "type": "string", "format": "uuid" }, "minItems": 1 },
+    "setting": { "type": "string" },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["turn", "actor", "utterance"],
+        "properties": {
+          "turn":      { "type": "integer", "minimum": 0 },
+          "actor":     { "type": "string", "format": "uuid" },
+          "utterance": { "type": "string" },
+          "hidden":    { "type": "boolean", "default": false },
+          "appraisal_delta": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          }
+        }
+      }
+    },
+    "kripke_ref":   { "type": ["string", "null"], "format": "uuid" },
+    "action_trace": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "trajectory_ref": {
+      "description": "blake3 hash into .cricket/blobs of captured activations",
+      "type": ["string", "null"]
+    }
+  }
+}

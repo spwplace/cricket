@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jumpcut.ai/cricket/archive_entry.schema.json",
+  "title": "ArchiveEntry",
+  "type": "object",
+  "required": ["id", "solution_id", "behavior_descriptor", "bd_schema", "objective", "generation"],
+  "properties": {
+    "id":          { "type": "string", "format": "uuid" },
+    "solution_id": { "type": "string", "format": "uuid" },
+    "behavior_descriptor": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 1
+    },
+    "bd_schema":  { "type": "string" },
+    "objective":  { "type": "number" },
+    "generation": { "type": "integer", "minimum": 0 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

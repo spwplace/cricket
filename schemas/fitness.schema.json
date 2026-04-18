@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jumpcut.ai/cricket/fitness.schema.json",
+  "title": "FitnessReport",
+  "type": "object",
+  "required": ["scene_id", "objective", "judges", "bd"],
+  "properties": {
+    "scene_id":  { "type": "string", "format": "uuid" },
+    "objective": { "type": "number" },
+    "judges": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["score", "ref_model"],
+        "properties": {
+          "score":     { "type": "number" },
+          "rationale": { "type": "string" },
+          "ref_model": { "type": "string" }
+        }
+      }
+    },
+    "bd": {
+      "type": "array",
+      "items": { "type": "number" }
+    },
+    "counterfactuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["drop", "delta_objective"],
+        "properties": {
+          "drop":            { "type": "string", "format": "uuid" },
+          "delta_objective": { "type": "number" }
+        }
+      }
+    },
+    "shapley": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    }
+  }
+}
